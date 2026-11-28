@@ -3,7 +3,7 @@ const cartItems = document.querySelector('#cartItems');
 
 async function renderCart() {
   const cart = store.getCart();
-  const response = await fetch('/api/products', { credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/products');
   const products = response.ok ? await response.json() : store.getProducts();
   const enriched = cart.map((item) => ({ ...item, product: products.find((product) => product.id === item.id) })).filter((item) => item.product);
   const quantity = enriched.reduce((total, item) => total + item.quantity, 0);
@@ -20,7 +20,7 @@ async function renderCart() {
 
   cartItems.innerHTML = enriched.map((item) => `
     <article class="cart-item" data-cart-id="${item.id}">
-      <img src="${item.product.image}" alt="${item.product.name}">
+      <img src="${store.assetUrl(item.product.image)}" alt="${item.product.name}">
       <div class="cart-item-info"><h2>${item.product.name}</h2><p>${item.product.description}</p><strong>₦${Number(item.product.price).toLocaleString('en-NG')}</strong></div>
       <div class="cart-item-actions"><div class="quantity-control"><button data-action="decrease" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button data-action="increase" aria-label="Increase quantity">+</button></div><button class="remove-item" data-action="remove">Remove</button></div>
     </article>`).join('');

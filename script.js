@@ -8,7 +8,7 @@ function renderBagCount() {
 }
 
 async function syncProductCards() {
-  const response = await fetch('/api/products', { credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/products');
   if (!response.ok) return;
   const products = await response.json();
   products.forEach((product) => {
@@ -18,7 +18,7 @@ async function syncProductCards() {
       card.className = 'product-card extra-bag';
       card.dataset.productId = product.id;
       card.innerHTML = `
-        <div class="product-image"><img src="${product.image}" alt="${product.name}"></div>
+        <div class="product-image"><img src="${store.assetUrl(product.image)}" alt="${product.name}"></div>
         <div class="product-info"><div><h3>${product.name}</h3><p>${product.description}</p></div><strong>₦${Number(product.price).toLocaleString('en-NG')}</strong></div>
         <button class="add-button" data-product="${product.name}">Add to bag</button>`;
       document.querySelector('#productGrid').appendChild(card);
@@ -27,7 +27,7 @@ async function syncProductCards() {
       card.querySelector('h3').textContent = product.name;
       card.querySelector('.product-info p').textContent = product.description;
       card.querySelector('.product-info strong').textContent = `₦${Number(product.price).toLocaleString('en-NG')}`;
-      card.querySelector('.product-image img').src = product.image;
+      card.querySelector('.product-image img').src = store.assetUrl(product.image);
       card.querySelector('.product-image img').alt = product.name;
     });
   });
@@ -89,7 +89,7 @@ productGrid.addEventListener('click', (event) => {
 });
 
 async function addProductToCart(card) {
-  const response = await fetch('/api/products', { credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/products');
   const products = await response.json();
   const product = products.find((item) => item.id === card.dataset.productId);
   const existing = cart.find((item) => item.id === product.id);

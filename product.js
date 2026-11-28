@@ -8,13 +8,13 @@ const fallbackDetails = {
 const id = new URLSearchParams(window.location.search).get('id') || 'weekender';
 
 async function loadProduct() {
-  const response = await fetch('/api/products', { credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/products');
   const products = await response.json();
   const product = products.find((item) => item.id === id) || products[0];
   const detail = { ...fallbackDetails[product.id] };
 
   document.title = `${product.name} — Allelouia`;
-  document.querySelector('#detailImage').src = product.image;
+  document.querySelector('#detailImage').src = store.assetUrl(product.image);
   document.querySelector('#detailImage').alt = product.name;
   document.querySelector('#detailName').textContent = product.name;
   document.querySelector('#detailDescription').textContent = product.description;

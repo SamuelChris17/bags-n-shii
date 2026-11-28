@@ -8,14 +8,14 @@ const multer = require('multer');
 
 const app = express();
 const PORT = process.env.PORT || 5500;
-const dataDir = path.join(__dirname, 'data');
+const bundledDataDir = path.join(__dirname, 'data');
+const dataDir = process.env.DATA_DIR || bundledDataDir;
 const usersFile = path.join(dataDir, 'users.json');
 const productsFile = path.join(dataDir, 'products.json');
 const secretFile = path.join(dataDir, 'session-secret.txt');
-const uploadsDir = path.join(__dirname, 'uploads');
+const uploadsDir = process.env.UPLOADS_DIR || path.join(__dirname, 'uploads');
 
 fs.mkdirSync(dataDir, { recursive: true });
-if (!fs.existsSync(secretFile)) fs.writeFileSync(secretFile, crypto.randomBytes(48).toString('hex'), { mode: 0o600 });
 fs.mkdirSync(uploadsDir, { recursive: true });
 
 const defaultProducts = [
@@ -24,10 +24,30 @@ const defaultProducts = [
   { id: 'shoulder', name: 'The Shoulder', description: 'Warm black', price: 198000, image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }
 ];
 
-if (!fs.existsSync(productsFile)) fs.writeFileSync(productsFile, JSON.stringify(defaultProducts, null, 2));
-
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } }
 function writeJson(file, value) { fs.writeFileSync(file, JSON.stringify(value, null, 2)); }
+
+if (!fs.existsSync(productsFile)) {
+  const bundledProductsFile = path.join(bundledDataDir, 'products.json');
+  writeJson(productsFile, readJson(bundledProductsFile, defaultProducts));
+  const bundledUploadsDir = path.join(__dirname, 'uploads');
+  if (uploadsDir !== bundledUploadsDir && fs.existsSync(bundledUploadsDir)) {
+    for (const filename of fs.readdirSync(bundledUploadsDir)) {
+      const source = path.join(bundledUploadsDir, filename);
+      const destination = path.join(uploadsDir, filename);
+      if (fs.statSync(source).isFile() && !fs.existsSync(destination)) fs.copyFileSync(source, destination);
+    }
+  }
+}
+
+if (!fs.existsSync(secretFile)) fs.writeFileSync(secretFile, crypto.randomBytes(48).toString('hex'), { mode: 0o600 });
+
+const allowedOrigins = new Set([
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  ...(process.env.ALLOWED_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean)
+]);
+const isProduction = process.env.NODE_ENV === 'production';
 
 const allowedExtensions = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' };
 const upload = multer({
@@ -43,12 +63,30 @@ const upload = multer({
 });
 
 app.disable('x-powered-by');
+if (isProduction) app.set('trust proxy', 1);
 app.use(express.json({ limit: '100kb' }));
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  if (!origin) return next();
+  if (!allowedOrigins.has(origin)) return res.status(403).json({ error: 'Origin not allowed.' });
+  res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Vary', 'Origin');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use(session({
   secret: fs.readFileSync(secretFile, 'utf8'),
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'strict', secure: false, maxAge: 1000 * 60 * 60 * 8 }
+  cookie: {
+    httpOnly: true,
+    sameSite: process.env.COOKIE_SAME_SITE || (isProduction ? 'none' : 'lax'),
+    secure: isProduction,
+    maxAge: 1000 * 60 * 60 * 8
+  }
 }));
 
 app.use((req, res, next) => {

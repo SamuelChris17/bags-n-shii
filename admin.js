@@ -1,19 +1,20 @@
 const loginSection = document.querySelector('#adminLogin');
 const dashboard = document.querySelector('#adminDashboard');
 const grid = document.querySelector('#adminGrid');
+const store = window.AllelouiaStore;
 
 async function getSession() {
-  const response = await fetch('/api/admin/session', { credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/admin/session');
   return response.ok;
 }
 
 async function renderAdminProducts() {
-  const response = await fetch('/api/products', { credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/products');
   if (!response.ok) return;
   const products = await response.json();
   grid.innerHTML = products.map((product) => `
     <article class="admin-product" data-admin-id="${product.id}">
-      <img src="${product.image}" alt="${product.name}" class="admin-product-preview">
+      <img src="${store.assetUrl(product.image)}" alt="${product.name}" class="admin-product-preview">
       <label>Product name<input type="text" data-field="name" value="${product.name}"></label>
       <label>Description<input type="text" data-field="description" value="${product.description}"></label>
       <label>Price (NGN)<input type="number" min="0" step="1" data-field="price" value="${product.price}"></label>
@@ -31,9 +32,8 @@ async function showDashboard() {
 
 document.querySelector('#loginForm').addEventListener('submit', async (event) => {
   event.preventDefault();
-  const response = await fetch('/api/admin/login', {
+  const response = await store.apiFetch('/api/admin/login', {
     method: 'POST',
-    credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       email: document.querySelector('#adminEmail').value,
@@ -50,7 +50,7 @@ document.querySelector('#loginForm').addEventListener('submit', async (event) =>
 });
 
 document.querySelector('#adminLogout').addEventListener('click', async () => {
-  await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+  await store.apiFetch('/api/admin/logout', { method: 'POST' });
   dashboard.hidden = true;
   loginSection.hidden = false;
   document.querySelector('#adminPassword').value = '';
@@ -68,9 +68,8 @@ document.querySelector('#newProductForm').addEventListener('submit', async (even
   const form = event.currentTarget;
   const submitButton = form.querySelector('button');
   submitButton.disabled = true;
-  const response = await fetch('/api/admin/products', {
+  const response = await store.apiFetch('/api/admin/products', {
     method: 'POST',
-    credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       name: document.querySelector('#newProductName').value,
@@ -96,9 +95,8 @@ grid.addEventListener('click', async (event) => {
     card.querySelectorAll('[data-field]').forEach((input) => {
       payload[input.dataset.field] = input.dataset.field === 'price' ? Number(input.value) : input.value;
     });
-    const response = await fetch(`/api/admin/products/${encodeURIComponent(card.dataset.adminId)}`, {
+    const response = await store.apiFetch(`/api/admin/products/${encodeURIComponent(card.dataset.adminId)}`, {
       method: 'PUT',
-      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
@@ -112,9 +110,8 @@ grid.addEventListener('click', async (event) => {
     if (imageInput.files[0]) {
       const formData = new FormData();
       formData.append('image', imageInput.files[0]);
-      const imageResponse = await fetch(`/api/admin/products/${encodeURIComponent(card.dataset.adminId)}/image`, {
+      const imageResponse = await store.apiFetch(`/api/admin/products/${encodeURIComponent(card.dataset.adminId)}/image`, {
         method: 'POST',
-        credentials: 'same-origin',
         body: formData
       });
       if (!imageResponse.ok) {
@@ -133,9 +130,8 @@ grid.addEventListener('click', async (event) => {
   if (deleteButton) {
     const card = deleteButton.closest('[data-admin-id]');
     if (!confirm('Delete this product permanently?')) return;
-    const response = await fetch(`/api/admin/products/${encodeURIComponent(card.dataset.adminId)}`, {
+    const response = await store.apiFetch(`/api/admin/products/${encodeURIComponent(card.dataset.adminId)}`, {
       method: 'DELETE',
-      credentials: 'same-origin'
     });
     if (response.ok) await renderAdminProducts();
     else alert('Unable to delete product.');
@@ -143,7 +139,7 @@ grid.addEventListener('click', async (event) => {
 });
 
 document.querySelector('#resetProducts').addEventListener('click', async () => {
-  const response = await fetch('/api/admin/reset-products', { method: 'POST', credentials: 'same-origin' });
+  const response = await store.apiFetch('/api/admin/reset-products', { method: 'POST' });
   if (response.ok) await renderAdminProducts();
 });
 
