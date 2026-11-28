@@ -1,0 +1,17 @@
+{
+  "name": "bbbags",
+  "version": "1.0.0",
+  "description": "A simple, responsive storefront homepage for a modern bag brand.",
+  "main": "server.js",
+  "scripts": {
+    "setup:admin": "node setup-admin.js",
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0"
+  }
+}

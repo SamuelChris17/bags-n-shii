@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Allelouia — thoughtfully designed bags for wherever the day takes you.">
+  <title>Allelouia — Everyday Bags</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Allelouia home">ALLELOUIA<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#story">Our story</a>
+      <a href="#journal">Journal</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" aria-label="Search" id="searchButton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="icon-button bag-button" id="cartButton" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileSidebar"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <aside class="mobile-sidebar" id="mobileSidebar" aria-hidden="true">
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation">×</button>
+    <p class="eyebrow">Navigation</p>
+    <nav aria-label="Mobile navigation">
+      <a href="#shop">Shop <span>→</span></a>
+      <a href="#story">Our story <span>→</span></a>
+      <a href="#journal">Journal <span>→</span></a>
+      <a href="cart.html">Shopping bag <span>→</span></a>
+      <a href="admin.html">Admin <span>→</span></a>
+    </nav>
+  </aside>
+  <button class="sidebar-overlay" id="sidebarOverlay" aria-label="Close navigation" tabindex="-1"></button>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">The everyday collection</p>
+        <h1>Made for the<br><em>life</em> you carry.</h1>
+        <p class="hero-text">Thoughtful bags, clean lines, and lasting materials—designed to move with you.</p>
+        <a class="primary-button" href="#shop">Explore collection <span>→</span></a>
+      </div>
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="uploads/bag111.jpeg" alt="Bag111 display model">
+        <div class="hero-tag"><span>01</span><p>Carry<br>with ease</p></div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Shopping benefits">
+      <p><span>Free shipping</span> on orders over ₦100,000</p>
+      <p><span>Easy returns</span> within 30 days</p>
+      <p><span>2-year warranty</span> on every bag</p>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">Curated essentials</p><h2>Shop bestsellers</h2></div>
+        <a href="#" id="viewAllButton" aria-expanded="false" aria-controls="productGrid">View all <span>→</span></a>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-product-id="weekender">
+          <div class="product-image sand"><span class="badge">Bestseller</span><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85" alt="Tan leather tote bag"></div>
+          <div class="product-info"><div><h3>The Weekender</h3><p>Caramel leather</p></div><strong>₦248,000</strong></div>
+          <button class="add-button" data-product="The Weekender">Add to bag</button>
+        </article>
+        <article class="product-card" data-product-id="mini">
+          <div class="product-image olive"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=85" alt="Minimal olive handbag"></div>
+          <div class="product-info"><div><h3>The Mini</h3><p>Forest green</p></div><strong>₦168,000</strong></div>
+          <button class="add-button" data-product="The Mini">Add to bag</button>
+        </article>
+        <article class="product-card" data-product-id="shoulder">
+          <div class="product-image blush"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85" alt="Classic leather shoulder bag"></div>
+          <div class="product-info"><div><h3>The Shoulder</h3><p>Warm black</p></div><strong>₦198,000</strong></div>
+          <button class="add-button" data-product="The Shoulder">Add to bag</button>
+        </article>
+        <article class="product-card extra-bag" data-product-id="weekender">
+          <div class="product-image sand"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85" alt="Tan leather tote bag"></div>
+          <div class="product-info"><div><h3>The Weekender</h3><p>Caramel leather</p></div><strong>₦248,000</strong></div>
+          <button class="add-button" data-product="The Weekender">Add to bag</button>
+        </article>
+        <article class="product-card extra-bag" data-product-id="mini">
+          <div class="product-image olive"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=85" alt="Minimal olive handbag"></div>
+          <div class="product-info"><div><h3>The Mini</h3><p>Forest green</p></div><strong>₦168,000</strong></div>
+          <button class="add-button" data-product="The Mini">Add to bag</button>
+        </article>
+        <article class="product-card extra-bag" data-product-id="shoulder">
+          <div class="product-image blush"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85" alt="Classic leather shoulder bag"></div>
+          <div class="product-info"><div><h3>The Shoulder</h3><p>Warm black</p></div><strong>₦198,000</strong></div>
+          <button class="add-button" data-product="The Shoulder">Add to bag</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image"><img src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Person holding a leather bag"></div>
+      <div class="story-copy">
+        <p class="eyebrow">Our philosophy</p>
+        <h2>Less noise.<br>More meaning.</h2>
+        <p>We make fewer, better things. Each Allelouia piece is designed around real life—rooms to carry what matters, pockets to find it quickly, and materials that become more beautiful with time.</p>
+        <a class="text-link" href="#">Discover our story <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="journal" id="journal">
+      <p class="eyebrow">The Allelouia journal</p>
+      <h2>Notes on carrying well.</h2>
+      <a class="text-link" href="#">Read the journal <span>→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#">ALLELOUIA<span>.</span></a>
+    <p>© 2026 Allelouia Goods</p>
+    <div><a href="#">Instagram</a><a href="#">Pinterest</a></div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <button class="search-close" id="searchClose" aria-label="Close search">×</button>
+    <form><label for="searchInput">What are you looking for?</label><input id="searchInput" type="search" placeholder="Search bags"><button type="submit">Search</button></form>
+  </div>
+  <script src="shared-store.js"></script>
+  <script src="script.js"></script>
+  <script src="mobile-sidebar.js" defer></script>
+</body>
+</html>

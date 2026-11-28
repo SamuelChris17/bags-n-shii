@@ -1,0 +1,30 @@
+[
+  {
+    "id": "weekender",
+    "name": "The Weekender",
+    "description": "Caramel leather",
+    "price": 259000,
+    "image": "/uploads/weekender-4690307ab3ee239a.jpg"
+  },
+  {
+    "id": "mini",
+    "name": "The Mini",
+    "description": "Forest green",
+    "price": 168000,
+    "image": "/uploads/mini-b7c19a41e9aa0716.jpg"
+  },
+  {
+    "id": "shoulder",
+    "name": "The Shoulder",
+    "description": "Warm black",
+    "price": 198000,
+    "image": "/uploads/shoulder-811c82afe47758d4.jpg"
+  },
+  {
+    "id": "money-bag",
+    "name": "Money Bag",
+    "description": "Minimalist Brown Rectangle Clutch Bag",
+    "price": 55000,
+    "image": "/uploads/money-bag-f796dd6ee5377e97.jpg"
+  }
+]
